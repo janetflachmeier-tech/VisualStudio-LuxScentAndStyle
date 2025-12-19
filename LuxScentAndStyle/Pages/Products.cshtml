@@ -1,0 +1,25 @@
+﻿@page
+@model LuxScentAndStyle.Pages.ProductsModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center fw-bold mb-4">Our Products</h1>
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <img src="~/images/@product.Image" class="card-img-top" alt="@product.Name" />
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <p class="fw-bold">$@product.Price</p>
+                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
